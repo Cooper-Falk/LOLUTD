@@ -21,6 +21,7 @@ homeLink.appendChild(logo);
 bar.appendChild(homeLink);
 
 for (const [file, label] of pages) {
+  link.style.fontWeight = file === current ? "700" : "400";
   const link = document.createElement("a");
   link.href = file;
   link.textContent = label;
