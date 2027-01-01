@@ -18,4 +18,4 @@ for (const [file, label] of pages) {
   bar.appendChild(link);
 }
 
-document.body.prepend(bar);
+document.body.prepend(bar));
