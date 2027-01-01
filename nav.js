@@ -14,7 +14,7 @@ bar.style.alignItems = "center";
 const logo = document.createElement("img");
 logo.src = "images/tempLogo1.png";
 logo.alt = "Club logo";
-logo.style.cssText = "height:24px; width:auto;";
+logo.style.cssText = "height:35px; width:auto;";
 const homeLink = document.createElement("a");
 homeLink.href = "index.html";
 homeLink.appendChild(logo);
