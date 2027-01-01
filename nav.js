@@ -1,7 +1,7 @@
 const pages = [
   ["index.html", "Home"],
   ["WinterWarmup.html", "Winter Warmup"],
-  ["blank.html", "Blank"],
+  ["account.html", "My Profile"],
 ];
 
 const current = location.pathname.split("/").pop() || "index.html";
