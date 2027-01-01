@@ -19,3 +19,9 @@ for (const [file, label] of pages) {
 }
 
 document.addEventListener("DOMContentLoaded", () => document.body.before(bar));
+
+const icon = document.createElement("link");
+icon.rel = "icon";
+icon.type = "image/png";
+icon.href = "images/tempLogo.png";
+document.head.appendChild(icon);
