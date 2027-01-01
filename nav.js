@@ -1,6 +1,6 @@
 const pages = [
   ["index.html", "Home"],
-  ["climb.html", "Climb Challenge"],
+  ["WinterWarmup.html", "Winter Warmup"],
   ["blank.html", "Blank"],
 ];
 
