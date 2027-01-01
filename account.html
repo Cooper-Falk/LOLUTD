@@ -19,7 +19,7 @@
     <button id="login" hidden>Sign in with Discord</button>
 
     <form id="form" hidden>
-      <label>Preferred name <input name="name" required maxlength="40"></label>
+      <label>Preferred name <input name="display_name" required maxlength="40"></label>
       <label>Riot ID <input name="riot_id" placeholder="Name#TAG" pattern=".+#.+" maxlength="30"></label>
       <label>Bio <textarea name="bio" rows="4" maxlength="500"></textarea></label>
       <button>Save</button>
@@ -29,7 +29,7 @@
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script>
-    // Paste your two values from Supabase here
+    // Your Supabase project URL and publishable key
     const SUPABASE_URL = "https://riyfecqdhwxyxlwgylhw.supabase.co";
     const SUPABASE_KEY = "sb_publishable_jFu_NRJ-fVtWdUEtFDmozA_bk4tpP9C";
 
@@ -64,7 +64,7 @@
       const userId = session.user.id;
       const { data, error } = await db
         .from("profiles")
-        .select("name, riot_id, bio")
+        .select("display_name, riot_id, bio")
         .eq("user_id", userId)
         .maybeSingle();
 
@@ -74,7 +74,7 @@
       }
 
       status.textContent = data ? "Edit your profile." : "Create your profile.";
-      form.elements.name.value = data?.name ?? "";
+      form.elements.display_name.value = data?.display_name ?? "";
       form.elements.riot_id.value = data?.riot_id ?? "";
       form.elements.bio.value = data?.bio ?? "";
       form.hidden = false;
@@ -84,7 +84,7 @@
         status.textContent = "Saving...";
         const { error } = await db.from("profiles").upsert({
           user_id: userId,
-          name: form.elements.name.value.trim(),
+          display_name: form.elements.display_name.value.trim(),
           riot_id: form.elements.riot_id.value.trim(),
           bio: form.elements.bio.value.trim()
         });
