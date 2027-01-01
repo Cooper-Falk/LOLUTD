@@ -1,0 +1,21 @@
+const pages = [
+  ["index.html", "Home"],
+  ["climb.html", "Climb Challenge"],
+  ["blank.html", "Blank"],
+];
+
+const current = location.pathname.split("/").pop() || "index.html";
+
+const bar = document.createElement("nav");
+bar.style.cssText = "display:flex; gap:24px; padding:18px 24px; background:#0f1220;";
+
+for (const [file, label] of pages) {
+  const link = document.createElement("a");
+  link.href = file;
+  link.textContent = label;
+  link.style.textDecoration = "none";
+  link.style.color = file === current ? "#fff" : "#aab0cc";
+  bar.appendChild(link);
+}
+
+document.body.prepend(bar);
