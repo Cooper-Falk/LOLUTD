@@ -7,7 +7,7 @@ const pages = [
 const current = location.pathname.split("/").pop() || "index.html";
 
 const bar = document.createElement("nav");
-bar.style.cssText = "display:flex; gap:24px; padding:18px 24px; margin:0; background:#de6f28; border-bottom:3px solid #dbd9d9; font:16px/1.5 system-ui, sans-serif;";
+bar.style.cssText = "display:flex; gap:24px; padding:18px 24px; margin:0; background:#de6f28; border-bottom:2px solid #dbd9d9; font:16px/1.5 system-ui, sans-serif;";
 
 bar.style.alignItems = "center";
 
@@ -21,12 +21,12 @@ homeLink.appendChild(logo);
 bar.appendChild(homeLink);
 
 for (const [file, label] of pages) {
-  link.style.fontWeight = file === current ? "700" : "400";
   const link = document.createElement("a");
   link.href = file;
   link.textContent = label;
   link.style.textDecoration = "none";
-  link.style.color = file === current ? "#fff" : "#aab0cc";
+  link.style.color = file === current ? "#fff" : "#e6e6e6";
+  link.style.fontWeight = file === current ? "700" : "400";
   bar.appendChild(link);
 }
 
