@@ -23,5 +23,5 @@ document.addEventListener("DOMContentLoaded", () => document.body.before(bar));
 const icon = document.createElement("link");
 icon.rel = "icon";
 icon.type = "image/png";
-icon.href = "images/tempLogo.png";
+icon.href = "images/tempLogo1.png";
 document.head.appendChild(icon);
