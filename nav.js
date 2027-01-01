@@ -7,7 +7,7 @@ const pages = [
 const current = location.pathname.split("/").pop() || "index.html";
 
 const bar = document.createElement("nav");
-bar.style.cssText = "display:flex; gap:24px; padding:18px 24px; margin:0; background:#de6f28; border-bottom:3px solid #6b6b6b; font:16px/1.5 system-ui, sans-serif;";
+bar.style.cssText = "display:flex; gap:24px; padding:18px 24px; margin:0; background:#de6f28; border-bottom:3px solid #dbd9d9; font:16px/1.5 system-ui, sans-serif;";
 
 bar.style.alignItems = "center";
 
