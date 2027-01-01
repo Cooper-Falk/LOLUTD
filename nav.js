@@ -7,7 +7,7 @@ const pages = [
 const current = location.pathname.split("/").pop() || "index.html";
 
 const bar = document.createElement("nav");
-bar.style.cssText = "display:flex; gap:24px; padding:18px 24px; background:#0f1220;";
+bar.style.cssText = "display:flex; gap:24px; padding:18px 24px; margin:0; background:#0f1220; font:16px/1.5 system-ui, sans-serif;";
 
 for (const [file, label] of pages) {
   const link = document.createElement("a");
@@ -18,4 +18,4 @@ for (const [file, label] of pages) {
   bar.appendChild(link);
 }
 
-document.addEventListener("DOMContentLoaded", () => document.body.prepend(bar));
+document.addEventListener("DOMContentLoaded", () => document.body.before(bar));
